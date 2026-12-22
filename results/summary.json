@@ -1,0 +1,686 @@
+{
+  "version": "2.0.0",
+  "config": {
+    "contamination": 0.02,
+    "seed": 42,
+    "n_estimators": 400,
+    "heavy": true,
+    "make_figures": true,
+    "sample": null,
+    "output_dir": "/Users/ramu/Documents/Default Project/solarcell_sentinel_v2/results",
+    "version": "2.0.0"
+  },
+  "inspection": {
+    "n_rows": 42443,
+    "n_cols": 30,
+    "n_duplicate_rows": 1364,
+    "missing": {
+      "Perovskite_additives_concentrations": 37547,
+      "Perovskite_thickness": 29126,
+      "Perovskite_additives_compounds": 28672,
+      "Backcontact_thickness_list": 7974,
+      "JV_default_FF": 2286,
+      "JV_default_Voc": 2134,
+      "JV_default_Jsc": 2099,
+      "JV_default_PCE": 924,
+      "Perovskite_composition_a_ions": 29,
+      "Perovskite_composition_b_ions": 5,
+      "Perovskite_composition_c_ions": 5
+    },
+    "jv_not_measured": 823,
+    "n_columns_with_missing": 11,
+    "share_complete_rows": 0.029404142025775747
+  },
+  "cleaning_audit": {
+    "duplicates_removed": 1364,
+    "process_values_out_of_range_set_nan": {
+      "thickness_nm": 35,
+      "anneal_temp_C": 47,
+      "anneal_time_min": 21,
+      "backcontact_thick_nm": 166
+    },
+    "ff_rescaled_from_percent": 20,
+    "metrics_derived_from_identity": {
+      "FF": 62,
+      "Voc": 34,
+      "PCE": 11,
+      "Jsc": 9
+    },
+    "rows_after_dedup": 41079,
+    "rows_scorable": 39203,
+    "rows_not_scorable": 1876,
+    "unscorable_reasons": {
+      "Missing Voc, Jsc, FF": 1169,
+      "J-V curve not measured": 497,
+      "Missing FF, PCE": 106,
+      "Missing Voc, FF": 30,
+      "Missing Voc, Jsc": 28,
+      "Missing Jsc, FF": 23,
+      "Missing Voc, FF, PCE": 8,
+      "Missing Jsc, FF, PCE": 5,
+      "Missing FF": 5,
+      "Missing Voc, Jsc, FF, PCE": 3
+    },
+    "composition_family_counts": {
+      "MA-based": 28499,
+      "Mixed cation": 7480,
+      "All-inorganic": 1975,
+      "FA-based": 1770,
+      "Tin-based (Pb-free)": 637,
+      "Sn-Pb mixed": 492,
+      "Other / unknown": 226
+    }
+  },
+  "rule_flag_counts": {
+    "rule_pce_above_sq_limit": 4,
+    "rule_voc_implausible": 4,
+    "rule_jsc_implausible": 3,
+    "rule_ff_out_of_range": 0,
+    "rule_inconsistent_pce": 1012,
+    "rule_negative_pce": 0,
+    "rule_any": 1015,
+    "rule_hard_any": 11,
+    "rule_severity": 751
+  },
+  "bundle_path": "models/sentinel_bundle.joblib",
+  "bundle": {
+    "version": "2.0.0",
+    "created_at": "2026-11-04T05:30:09+00:00",
+    "detectors": [
+      "iforest",
+      "lof",
+      "ocsvm",
+      "ae",
+      "elliptic"
+    ],
+    "pce_model": "RandomForest",
+    "pce_metrics": {
+      "RandomForest": {
+        "r2_oof": 0.6166906728629916,
+        "mae_oof": 2.3890648028926287,
+        "n_train": 39122
+      },
+      "HistGradientBoosting": {
+        "r2_oof": 0.5500134710449041,
+        "mae_oof": 2.6518338135842723,
+        "n_train": 39122
+      }
+    },
+    "training": {
+      "n_train": 39203,
+      "heavy": true,
+      "seed": 42,
+      "contamination": 0.02,
+      "info": {
+        "contamination": 0.02,
+        "seed": 42,
+        "n_scored": 39203,
+        "if_threshold": 0.6027763270263361,
+        "lof_threshold": -0.01735641197439276,
+        "ocsvm_threshold": 1.7533582416606521,
+        "ae_threshold": 0.48439711472574076,
+        "elliptic_threshold": 2326.0575912725058,
+        "n_models_available": 5,
+        "consensus_threshold": 92.84073157666505,
+        "detector_thresholds": {
+          "iforest": 0.6027763270263361,
+          "lof": -0.01735641197439276,
+          "ocsvm": 1.7533582416606521,
+          "ae": 0.48439711472574076,
+          "elliptic": 2326.0575912725058
+        },
+        "detectors": [
+          "iforest",
+          "lof",
+          "ocsvm",
+          "ae",
+          "elliptic"
+        ],
+        "process_threshold": 0.5737915345853649,
+        "kmeans_best_k": 3,
+        "kmeans_silhouette": {
+          "2": 0.6974909846060001,
+          "3": 0.7196014267648579,
+          "4": 0.39321924668603364,
+          "5": 0.41663419837576005,
+          "6": 0.4420510619598891,
+          "7": 0.3367657907639037
+        },
+        "pce_model": "RandomForest",
+        "pce_metrics": {
+          "r2_oof": 0.6166906728629916,
+          "mae_oof": 2.3890648028926287,
+          "n_train": 39122
+        },
+        "pce_metrics_all": {
+          "RandomForest": {
+            "r2_oof": 0.6166906728629916,
+            "mae_oof": 2.3890648028926287,
+            "n_train": 39122
+          },
+          "HistGradientBoosting": {
+            "r2_oof": 0.5500134710449041,
+            "mae_oof": 2.6518338135842723,
+            "n_train": 39122
+          }
+        },
+        "pce_importance": {
+          "quenching": 0.11302426901773055,
+          "Perovskite_deposition_solvents": 0.0843913040461802,
+          "Perovskite_composition_b_ions": 0.08049670235952881,
+          "Perovskite_composition_short_form": 0.06962118088149195,
+          "Perovskite_composition_a_ions": 0.06426910038505755,
+          "HTL_stack_sequence": 0.06217160963323454,
+          "ETL_stack_sequence": 0.05035023462004551,
+          "anneal_time_min": 0.048968293524265044,
+          "ETL_deposition_procedure": 0.04355901389316195,
+          "thickness_nm": 0.03892404252833123,
+          "backcontact_thick_nm": 0.03795563130194303,
+          "Perovskite_composition_c_ions": 0.03783674904092302,
+          "anneal_temp_C": 0.03499863593061741,
+          "Perovskite_deposition_procedure": 0.032824251240399685,
+          "HTL_deposition_procedure": 0.030420565148292576,
+          "Perovskite_additives_compounds": 0.0261576743935107,
+          "Backcontact_stack_sequence": 0.024445849990052435,
+          "n_layers": 0.02126944016657293,
+          "Substrate_stack_sequence": 0.017229581579538387,
+          "Backcontact_deposition_procedure": 0.014304452300713264
+        },
+        "rf_metrics": {
+          "r2_oof": 0.6166906728629916,
+          "mae_oof": 2.3890648028926287,
+          "n_train": 39122
+        },
+        "rf_importance": {
+          "quenching": 0.11302426901773055,
+          "Perovskite_deposition_solvents": 0.0843913040461802,
+          "Perovskite_composition_b_ions": 0.08049670235952881,
+          "Perovskite_composition_short_form": 0.06962118088149195,
+          "Perovskite_composition_a_ions": 0.06426910038505755,
+          "HTL_stack_sequence": 0.06217160963323454,
+          "ETL_stack_sequence": 0.05035023462004551,
+          "anneal_time_min": 0.048968293524265044,
+          "ETL_deposition_procedure": 0.04355901389316195,
+          "thickness_nm": 0.03892404252833123,
+          "backcontact_thick_nm": 0.03795563130194303,
+          "Perovskite_composition_c_ions": 0.03783674904092302,
+          "anneal_temp_C": 0.03499863593061741,
+          "Perovskite_deposition_procedure": 0.032824251240399685,
+          "HTL_deposition_procedure": 0.030420565148292576,
+          "Perovskite_additives_compounds": 0.0261576743935107,
+          "Backcontact_stack_sequence": 0.024445849990052435,
+          "n_layers": 0.02126944016657293,
+          "Substrate_stack_sequence": 0.017229581579538387,
+          "Backcontact_deposition_procedure": 0.014304452300713264
+        },
+        "high_pce_threshold": 19.9,
+        "runtime_models": null
+      },
+      "n_raw_signatures": 39203
+    },
+    "config": {
+      "contamination": 0.02,
+      "seed": 42,
+      "n_estimators": 400,
+      "heavy": true,
+      "make_figures": true,
+      "sample": null,
+      "output_dir": "/Users/ramu/Documents/Default Project/solarcell_sentinel_v2/results",
+      "version": "2.0.0"
+    },
+    "notes": ""
+  },
+  "detection": {
+    "contamination": 0.02,
+    "seed": 42,
+    "n_scored": 39203,
+    "if_threshold": 0.6027763270263361,
+    "lof_threshold": -0.01735641197439276,
+    "ocsvm_threshold": 1.7533582416606521,
+    "ae_threshold": 0.48439711472574076,
+    "elliptic_threshold": 2326.0575912725058,
+    "n_models_available": 5,
+    "consensus_threshold": 92.84073157666505,
+    "detector_thresholds": {
+      "iforest": 0.6027763270263361,
+      "lof": -0.01735641197439276,
+      "ocsvm": 1.7533582416606521,
+      "ae": 0.48439711472574076,
+      "elliptic": 2326.0575912725058
+    },
+    "detectors": [
+      "iforest",
+      "lof",
+      "ocsvm",
+      "ae",
+      "elliptic"
+    ],
+    "process_threshold": 0.5737915345853649,
+    "kmeans_best_k": 3,
+    "kmeans_silhouette": {
+      "2": 0.6974909846060001,
+      "3": 0.7196014267648579,
+      "4": 0.39321924668603364,
+      "5": 0.41663419837576005,
+      "6": 0.4420510619598891,
+      "7": 0.3367657907639037
+    },
+    "pce_model": "RandomForest",
+    "pce_metrics": {
+      "r2_oof": 0.6166906728629916,
+      "mae_oof": 2.3890648028926287,
+      "n_train": 39122
+    },
+    "pce_metrics_all": {
+      "RandomForest": {
+        "r2_oof": 0.6166906728629916,
+        "mae_oof": 2.3890648028926287,
+        "n_train": 39122
+      },
+      "HistGradientBoosting": {
+        "r2_oof": 0.5500134710449041,
+        "mae_oof": 2.6518338135842723,
+        "n_train": 39122
+      }
+    },
+    "pce_importance": {
+      "quenching": 0.11302426901773055,
+      "Perovskite_deposition_solvents": 0.0843913040461802,
+      "Perovskite_composition_b_ions": 0.08049670235952881,
+      "Perovskite_composition_short_form": 0.06962118088149195,
+      "Perovskite_composition_a_ions": 0.06426910038505755,
+      "HTL_stack_sequence": 0.06217160963323454,
+      "ETL_stack_sequence": 0.05035023462004551,
+      "anneal_time_min": 0.048968293524265044,
+      "ETL_deposition_procedure": 0.04355901389316195,
+      "thickness_nm": 0.03892404252833123,
+      "backcontact_thick_nm": 0.03795563130194303,
+      "Perovskite_composition_c_ions": 0.03783674904092302,
+      "anneal_temp_C": 0.03499863593061741,
+      "Perovskite_deposition_procedure": 0.032824251240399685,
+      "HTL_deposition_procedure": 0.030420565148292576,
+      "Perovskite_additives_compounds": 0.0261576743935107,
+      "Backcontact_stack_sequence": 0.024445849990052435,
+      "n_layers": 0.02126944016657293,
+      "Substrate_stack_sequence": 0.017229581579538387,
+      "Backcontact_deposition_procedure": 0.014304452300713264
+    },
+    "rf_metrics": {
+      "r2_oof": 0.6166906728629916,
+      "mae_oof": 2.3890648028926287,
+      "n_train": 39122
+    },
+    "rf_importance": {
+      "quenching": 0.11302426901773055,
+      "Perovskite_deposition_solvents": 0.0843913040461802,
+      "Perovskite_composition_b_ions": 0.08049670235952881,
+      "Perovskite_composition_short_form": 0.06962118088149195,
+      "Perovskite_composition_a_ions": 0.06426910038505755,
+      "HTL_stack_sequence": 0.06217160963323454,
+      "ETL_stack_sequence": 0.05035023462004551,
+      "anneal_time_min": 0.048968293524265044,
+      "ETL_deposition_procedure": 0.04355901389316195,
+      "thickness_nm": 0.03892404252833123,
+      "backcontact_thick_nm": 0.03795563130194303,
+      "Perovskite_composition_c_ions": 0.03783674904092302,
+      "anneal_temp_C": 0.03499863593061741,
+      "Perovskite_deposition_procedure": 0.032824251240399685,
+      "HTL_deposition_procedure": 0.030420565148292576,
+      "Perovskite_additives_compounds": 0.0261576743935107,
+      "Backcontact_stack_sequence": 0.024445849990052435,
+      "n_layers": 0.02126944016657293,
+      "Substrate_stack_sequence": 0.017229581579538387,
+      "Backcontact_deposition_procedure": 0.014304452300713264
+    },
+    "high_pce_threshold": 19.9,
+    "runtime_models": null
+  },
+  "n_scored": 39203,
+  "flag_rate_overall": 0.020023977756804326,
+  "detector_metrics": [
+    {
+      "detector": "Isolation Forest",
+      "label": "rule_any",
+      "n_positive": 1015,
+      "average_precision": 0.5050177241435481,
+      "roc_auc": 0.9574430571902245,
+      "precision_at_budget": 0.5204081632653061,
+      "recall_at_budget": 0.4019704433497537,
+      "lift_at_budget": 20.100060319694382,
+      "budget": 784
+    },
+    {
+      "detector": "LOF",
+      "label": "rule_any",
+      "n_positive": 1015,
+      "average_precision": 0.07619784757532513,
+      "roc_auc": 0.6176474078721761,
+      "precision_at_budget": 0.14540816326530612,
+      "recall_at_budget": 0.1123152709359606,
+      "lift_at_budget": 5.616193324620489,
+      "budget": 784
+    },
+    {
+      "detector": "One-Class SVM",
+      "label": "rule_any",
+      "n_positive": 1015,
+      "average_precision": 0.22079335364499697,
+      "roc_auc": 0.8629131169051636,
+      "precision_at_budget": 0.336734693877551,
+      "recall_at_budget": 0.2600985221674877,
+      "lift_at_budget": 13.005921383331657,
+      "budget": 784
+    },
+    {
+      "detector": "Autoencoder",
+      "label": "rule_any",
+      "n_positive": 1015,
+      "average_precision": 0.23615526490595506,
+      "roc_auc": 0.8204838287734882,
+      "precision_at_budget": 0.3048469387755102,
+      "recall_at_budget": 0.2354679802955665,
+      "lift_at_budget": 11.77430004021313,
+      "budget": 784
+    },
+    {
+      "detector": "Robust covariance",
+      "label": "rule_any",
+      "n_positive": 1015,
+      "average_precision": 0.3188256375221627,
+      "roc_auc": 0.9491754044419082,
+      "precision_at_budget": 0.29846938775510207,
+      "recall_at_budget": 0.23054187192118228,
+      "lift_at_budget": 11.527975771589425,
+      "budget": 784
+    },
+    {
+      "detector": "Consensus (5)",
+      "label": "rule_any",
+      "n_positive": 1015,
+      "average_precision": 0.26521635893501944,
+      "roc_auc": 0.9195310496527163,
+      "precision_at_budget": 0.32653061224489793,
+      "recall_at_budget": 0.2522167487684729,
+      "lift_at_budget": 12.611802553533728,
+      "budget": 784
+    },
+    {
+      "detector": "Isolation Forest",
+      "label": "rule_hard_any",
+      "n_positive": 11,
+      "average_precision": 0.013534140822801967,
+      "roc_auc": 0.9854399784742711,
+      "precision_at_budget": 0.011479591836734694,
+      "recall_at_budget": 0.8181818181818182,
+      "lift_at_budget": 40.912221706864564,
+      "budget": 784
+    },
+    {
+      "detector": "LOF",
+      "label": "rule_hard_any",
+      "n_positive": 11,
+      "average_precision": 0.38651281705700274,
+      "roc_auc": 0.986708790291154,
+      "precision_at_budget": 0.01020408163265306,
+      "recall_at_budget": 0.7272727272727273,
+      "lift_at_budget": 36.36641929499072,
+      "budget": 784
+    },
+    {
+      "detector": "One-Class SVM",
+      "label": "rule_hard_any",
+      "n_positive": 11,
+      "average_precision": 0.5316743424159794,
+      "roc_auc": 0.9989979402104325,
+      "precision_at_budget": 0.01403061224489796,
+      "recall_at_budget": 1.0,
+      "lift_at_budget": 50.003826530612244,
+      "budget": 784
+    },
+    {
+      "detector": "Autoencoder",
+      "label": "rule_hard_any",
+      "n_positive": 11,
+      "average_precision": 0.5206223046635129,
+      "roc_auc": 0.9928092931767152,
+      "precision_at_budget": 0.011479591836734694,
+      "recall_at_budget": 0.8181818181818182,
+      "lift_at_budget": 40.912221706864564,
+      "budget": 784
+    },
+    {
+      "detector": "Robust covariance",
+      "label": "rule_hard_any",
+      "n_positive": 11,
+      "average_precision": 0.6285606690818845,
+      "roc_auc": 0.9878129117259552,
+      "precision_at_budget": 0.011479591836734694,
+      "recall_at_budget": 0.8181818181818182,
+      "lift_at_budget": 40.912221706864564,
+      "budget": 784
+    },
+    {
+      "detector": "Consensus (5)",
+      "label": "rule_hard_any",
+      "n_positive": 11,
+      "average_precision": 0.27183631643169115,
+      "roc_auc": 0.9988981981480451,
+      "precision_at_budget": 0.01403061224489796,
+      "recall_at_budget": 1.0,
+      "lift_at_budget": 50.003826530612244,
+      "budget": 784
+    }
+  ],
+  "model_flag_counts": {
+    "flag_iforest": 785,
+    "flag_lof": 785,
+    "flag_ocsvm": 785,
+    "flag_ae": 785,
+    "flag_elliptic": 784
+  },
+  "model_overlap_jaccard": {
+    "flag_iforest": {
+      "flag_iforest": 1.0,
+      "flag_lof": 0.095,
+      "flag_ocsvm": 0.316,
+      "flag_ae": 0.205,
+      "flag_elliptic": 0.482
+    },
+    "flag_lof": {
+      "flag_iforest": 0.095,
+      "flag_lof": 1.0,
+      "flag_ocsvm": 0.18,
+      "flag_ae": 0.106,
+      "flag_elliptic": 0.045
+    },
+    "flag_ocsvm": {
+      "flag_iforest": 0.316,
+      "flag_lof": 0.18,
+      "flag_ocsvm": 1.0,
+      "flag_ae": 0.196,
+      "flag_elliptic": 0.187
+    },
+    "flag_ae": {
+      "flag_iforest": 0.205,
+      "flag_lof": 0.106,
+      "flag_ocsvm": 0.196,
+      "flag_ae": 1.0,
+      "flag_elliptic": 0.124
+    },
+    "flag_elliptic": {
+      "flag_iforest": 0.482,
+      "flag_lof": 0.045,
+      "flag_ocsvm": 0.187,
+      "flag_ae": 0.124,
+      "flag_elliptic": 1.0
+    }
+  },
+  "flagged_by_>=2_models": 917,
+  "flagged_by_all_models": 28,
+  "flagged_by_all_4_models": 28,
+  "n_models_available": 5,
+  "iforest_vs_rules": {
+    "rule_flagged": 1015,
+    "rule_flagged_also_model": 408,
+    "share_of_flags_that_are_rule_violations": 0.5197452229299363,
+    "recall_on_rule_violations": 0.4019704433497537,
+    "recall_on_hard_physical_violations": 0.8181818181818182
+  },
+  "consensus_vs_rules": {
+    "rule_flagged": 1015,
+    "rule_flagged_also_model": 256,
+    "share_of_flags_that_are_rule_violations": 0.32611464968152865,
+    "recall_on_rule_violations": 0.2522167487684729,
+    "recall_on_hard_physical_violations": 1.0
+  },
+  "iforest_seed_stability_jaccard": {
+    "mean": 0.8533806863785202,
+    "min": 0.8192352259559675,
+    "n_seeds": 4
+  },
+  "consistency_ablation": {
+    "full (5 features)": {
+      "average_precision": 0.5042570003467142,
+      "roc_auc": 0.9573239789230809,
+      "precision_at_budget": 0.5178571428571429,
+      "recall_at_budget": 0.40118577075098816
+    },
+    "physics-blind (4 features)": {
+      "average_precision": 0.14469160349547527,
+      "roc_auc": 0.8104714570191868,
+      "precision_at_budget": 0.22831632653061223,
+      "recall_at_budget": 0.17687747035573123
+    }
+  },
+  "contamination_sensitivity": {
+    "0.005": {
+      "n_flagged": 196,
+      "mean_PCE_flagged": 13.887938775510204,
+      "share_rule_violations": 0.9744897959183674
+    },
+    "0.01": {
+      "n_flagged": 392,
+      "mean_PCE_flagged": 10.127163763122448,
+      "share_rule_violations": 0.7627551020408163
+    },
+    "0.02": {
+      "n_flagged": 784,
+      "mean_PCE_flagged": 6.4532834121734695,
+      "share_rule_violations": 0.5204081632653061
+    },
+    "0.03": {
+      "n_flagged": 1176,
+      "mean_PCE_flagged": 5.331337155734694,
+      "share_rule_violations": 0.4013605442176871
+    },
+    "0.05": {
+      "n_flagged": 1960,
+      "mean_PCE_flagged": 4.529755808338776,
+      "share_rule_violations": 0.3025510204081633
+    },
+    "0.08": {
+      "n_flagged": 3136,
+      "mean_PCE_flagged": 4.205542486079081,
+      "share_rule_violations": 0.23118622448979592
+    },
+    "0.1": {
+      "n_flagged": 3920,
+      "mean_PCE_flagged": 4.432448388097959,
+      "share_rule_violations": 0.20229591836734695
+    }
+  },
+  "anomaly_type_counts": {
+    "Normal": 38388,
+    "Unusual combination": 313,
+    "Suspect measurement": 259,
+    "Low / non-functional": 214,
+    "Outstanding performer": 29
+  },
+  "priority_band_counts": {
+    "Low": 33553,
+    "Medium": 4978,
+    "High": 564,
+    "Critical": 108
+  },
+  "flag_rate_by_architecture": {
+    "Back contacted": 0.0,
+    "nip": 0.0202,
+    "pin": 0.0195
+  },
+  "kmeans_flag_share_by_cluster": {
+    "0.0": {
+      "mean": 0.1339,
+      "count": 2121
+    },
+    "1.0": {
+      "mean": 0.0762,
+      "count": 2231
+    },
+    "2.0": {
+      "mean": 0.0095,
+      "count": 34851
+    }
+  },
+  "rf_residual_flags": {
+    "n": 726,
+    "overperform": 50,
+    "underperform": 676,
+    "also_iforest": 148
+  },
+  "process_unusual": {
+    "n": 784,
+    "mean_PCE_process_unusual": 9.090038903061226,
+    "mean_PCE_other": 12.01564575169692
+  },
+  "rule_profile": {
+    "rule_pce_above_sq_limit": {
+      "Low / non-functional": 0,
+      "Normal": 0,
+      "Outstanding performer": 0,
+      "Suspect measurement": 4,
+      "Unusual combination": 0,
+      "All scored": 4
+    },
+    "rule_voc_implausible": {
+      "Low / non-functional": 0,
+      "Normal": 0,
+      "Outstanding performer": 0,
+      "Suspect measurement": 4,
+      "Unusual combination": 0,
+      "All scored": 4
+    },
+    "rule_jsc_implausible": {
+      "Low / non-functional": 0,
+      "Normal": 0,
+      "Outstanding performer": 0,
+      "Suspect measurement": 3,
+      "Unusual combination": 0,
+      "All scored": 3
+    },
+    "rule_ff_out_of_range": {
+      "Low / non-functional": 0,
+      "Normal": 0,
+      "Outstanding performer": 0,
+      "Suspect measurement": 0,
+      "Unusual combination": 0,
+      "All scored": 0
+    },
+    "rule_inconsistent_pce": {
+      "Low / non-functional": 0,
+      "Normal": 756,
+      "Outstanding performer": 0,
+      "Suspect measurement": 256,
+      "Unusual combination": 0,
+      "All scored": 1012
+    },
+    "rule_negative_pce": {
+      "Low / non-functional": 0,
+      "Normal": 0,
+      "Outstanding performer": 0,
+      "Suspect measurement": 0,
+      "Unusual combination": 0,
+      "All scored": 0
+    }
+  },
+  "runtime_seconds": 44.3
+}

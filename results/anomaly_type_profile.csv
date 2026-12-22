@@ -1,0 +1,6 @@
+anomaly_type,Voc,Jsc,FF,PCE,n
+Low / non-functional,0.536,2.075,0.275,0.43,214
+Normal,1.0,19.68,0.68,12.745,38388
+Outstanding performer,1.09,22.11,0.76,18.4,29
+Suspect measurement,0.97,16.21,0.658,12.1,259
+Unusual combination,0.88,9.51,0.428,3.3,313

@@ -1,0 +1,8 @@
+,anomaly_score,lof_score,ocsvm_score,ae_score,elliptic_score,consensus_score,review_priority
+anomaly_score,1.0,0.459,0.371,0.562,0.901,0.918,0.816
+lof_score,0.459,1.0,0.223,0.398,0.308,0.655,0.532
+ocsvm_score,0.371,0.223,1.0,0.052,0.197,0.489,0.394
+ae_score,0.562,0.398,0.052,1.0,0.547,0.702,0.576
+elliptic_score,0.901,0.308,0.197,0.547,1.0,0.819,0.733
+consensus_score,0.918,0.655,0.489,0.702,0.819,1.0,0.846
+review_priority,0.816,0.532,0.394,0.576,0.733,0.846,1.0

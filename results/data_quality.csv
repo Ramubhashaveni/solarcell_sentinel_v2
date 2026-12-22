@@ -1,0 +1,22 @@
+column,issue,count,share,severity,action
+JV_default_FF,Missing value,2286,0.053860471691445,high,Recover from PCE identity when possible
+JV_default_Voc,Missing value,2134,0.05027919798317744,high,Recover from PCE identity when possible
+JV_default_Jsc,Missing value,2099,0.049454562589826355,high,Recover from PCE identity when possible
+JV_default_PCE,Missing value,924,0.02177037438446858,high,Recover from PCE identity when possible
+JV_measured,J-V curve not measured,823,0.019390712249369745,high,Mark 'Not scored'
+JV_default_PCE,Above physical limit (33.7),6,0.00014136606743161417,high,Keep and flag by rule
+JV_default_Voc,Above physical limit (1.7),4,9.424404495440945e-05,high,Keep and flag by rule
+JV_default_Jsc,Above physical limit (35),3,7.068303371580708e-05,high,Keep and flag by rule
+JV_default_FF,Fill factor above 1 after rescale,0,0.0,high,Keep and flag by rule
+JV_default_Voc,Negative value,0,0.0,high,Keep and flag by rule
+JV_default_Jsc,Negative value,0,0.0,high,Keep and flag by rule
+JV_default_PCE,Negative value,0,0.0,high,Keep and flag by rule
+Perovskite_deposition_thermal_annealing_temperature,Stored as free text / multi-step,38946,0.9176071436986075,medium,Parse with regular expression
+Perovskite_deposition_thermal_annealing_time,Stored as free text / multi-step,37857,0.8919492024597696,medium,Parse with regular expression
+Perovskite_additives_concentrations,High missingness,37547,0.8846452889758029,medium,Keep; median-fill only inside models
+Backcontact_thickness_list,Stored as free text / multi-step,34469,0.8121244963833848,medium,Parse with regular expression
+Perovskite_thickness,High missingness,29126,0.6862380133355324,medium,Keep; median-fill only inside models
+Perovskite_additives_compounds,High missingness,28672,0.6755413142332068,medium,Keep; median-fill only inside models
+Perovskite_thickness,Stored as free text / multi-step,13312,0.3136441816082746,medium,Parse with regular expression
+(all columns),Exact duplicate rows,1364,0.03213721932945362,medium,"Remove, keep first"
+JV_default_FF,Fill factor stored as percent (1-100),22,0.000518342247249252,medium,Divide by 100
